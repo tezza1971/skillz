@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "repository": "tezza1971/skillz",
-  "reconciled_at": "2026-12-01T08:14:10Z",
+  "reconciled_at": "2026-12-01T08:15:32Z",
   "roadmap_sha256": "3447cf950def2eb8cc5f41f1852f1536535ba732f8440c42e26136a292c1f9bd",
   "fetch_complete": true,
-  "notes": "REST fetch of every issue in tezza1971/skillz (issues 1 through 9, no further issues). Issues 1 through 9 are CLOSED with stateReason COMPLETED. P00, P01, and P02 are complete. Independent pass 1 re-checked the pin digest, the offline suite and known-bad control, Shelf checks run 46603857400, and the existing qualification MP3.",
+  "notes": "Coordinator closing fetch at 2026-12-01T08:15:32Z. gh issue list --state all returned issues 1 through 9, all CLOSED. No further issues. P00, P01, and P02 are complete. No phase-fix ledger remains.",
   "phases": [
     {
       "id": "P00",
