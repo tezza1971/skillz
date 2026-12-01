@@ -10,7 +10,8 @@
  *   node scripts/scan.mjs --self-test
  *
  * Default scan loads tier=core. --strict loads core and strict.
- * --metrics always counts core hits. It does not print a score.
+ * --metrics counts core hits and splits them into prose hits and in-code hits.
+ * It does not print a score. A directory argument exits non-zero.
  */
 
 import { readFileSync, statSync } from "node:fs";
@@ -127,18 +128,40 @@ function formatText(hits) {
     .join("\n");
 }
 
+function countSplit(hits) {
+  let prose = 0;
+  let inCode = 0;
+  for (const hit of hits) {
+    if (hit.inCode) inCode += 1;
+    else prose += 1;
+  }
+  return { prose, inCode, total: hits.length };
+}
+
 function formatMetrics(beforePath, afterPath, terms) {
   const beforeText = readFileSync(beforePath, "utf8");
   const afterText = readFileSync(afterPath, "utf8");
   const beforeHits = scanText(beforeText, terms, beforePath);
   const afterHits = scanText(afterText, terms, afterPath);
+  const before = countSplit(beforeHits);
+  const after = countSplit(afterHits);
   const leftover = afterHits.length ? formatText(afterHits) : "  (none)";
-  return [
-    `${beforePath}  words=${wordCount(beforeText)}  core_hits=${beforeHits.length}`,
-    `${afterPath}  words=${wordCount(afterText)}  core_hits=${afterHits.length}`,
-    "leftover:",
-    leftover,
-  ].join("\n");
+  const line = (path, text, counts) =>
+    `${path}  words=${wordCount(text)}  prose_hits=${counts.prose}  in_code_hits=${counts.inCode}  core_hits=${counts.total}`;
+  return [line(beforePath, beforeText, before), line(afterPath, afterText, after), "leftover:", leftover].join(
+    "\n",
+  );
+}
+
+function scanPaths(paths, terms) {
+  const hits = [];
+  for (const p of paths) {
+    if (statSync(p).isDirectory()) {
+      return { error: `directory argument (pass files): ${p}`, hits };
+    }
+    hits.push(...scanFile(p, terms));
+  }
+  return { error: null, hits };
 }
 
 function fencedUnaliveLine(text) {
@@ -251,13 +274,40 @@ function selfTest() {
   }
 
   const metrics = formatMetrics(sample, sample, coreTerms);
-  if (!metrics.includes("core_hits=") || metrics.includes("%")) {
-    fail(`self-test fail: bad metrics report\n${metrics}`);
+  if (metrics.includes("%") || !metrics.includes("prose_hits=") || !metrics.includes("in_code_hits=")) {
+    fail(`self-test fail: metrics report is missing the prose/in-code split\n${metrics}`);
   }
-  const sampleWords = wordCount(readFileSync(sample, "utf8"));
+  const sampleWords = wordCount(sampleText);
   if (!metrics.includes(`words=${sampleWords}`)) {
     fail(`self-test fail: metrics word count\n${metrics}`);
   }
+  const proseCount = hits.filter((h) => !h.inCode).length;
+  const codeCount = hits.filter((h) => h.inCode).length;
+  const metricLines = metrics.split("\n").filter((line) => line.includes("prose_hits="));
+  if (metricLines.length !== 2) {
+    fail(`self-test fail: expected two metrics count lines\n${metrics}`);
+  }
+  for (const line of metricLines) {
+    const prose = Number(line.match(/prose_hits=(\d+)/)?.[1]);
+    const code = Number(line.match(/in_code_hits=(\d+)/)?.[1]);
+    if (prose !== proseCount || code !== codeCount) {
+      fail(
+        `self-test fail: metrics split ${prose}/${code} != prose ${proseCount} / in-code ${codeCount}\n${metrics}`,
+      );
+    }
+  }
+  if (!hits.some((h) => h.id === "unalive" && h.line === fencedLine && h.inCode)) {
+    fail("self-test fail: fenced unalive is missing from the in-code count");
+  }
+  if (hits.some((h) => h.id === "unalive" && h.line === fencedLine && !h.inCode)) {
+    fail("self-test fail: fenced unalive contributed to the prose count");
+  }
+  if (!inlineUnalive.inCode) fail("self-test fail: inline unalive is not an in-code hit");
+
+  const fileScan = scanPaths([sample], coreTerms);
+  if (fileScan.error) fail(`self-test fail: file argument rejected: ${fileScan.error}`);
+  const dirScan = scanPaths([join(skillRoot, "fixtures")], coreTerms);
+  if (!dirScan.error) fail("self-test fail: directory argument was accepted");
 
   console.log(
     `self-test ok: ${hits.length} core hits, strict ids stay off the default scan`,
@@ -305,14 +355,10 @@ function main(argv) {
     return;
   }
 
-  const hits = [];
-  for (const p of positional) {
-    const st = statSync(p);
-    if (st.isDirectory()) {
-      console.error(`skip directory (pass files): ${p}`);
-      continue;
-    }
-    hits.push(...scanFile(p, terms));
+  const { error, hits } = scanPaths(positional, terms);
+  if (error) {
+    console.error(error);
+    process.exit(1);
   }
   if (json) console.log(JSON.stringify(hits, null, 2));
   else console.log(formatText(hits));
