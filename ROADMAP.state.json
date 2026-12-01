@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "repository": "tezza1971/skillz",
-  "reconciled_at": "2026-12-01T08:08:30Z",
+  "reconciled_at": "2026-12-01T08:14:10Z",
   "roadmap_sha256": "3447cf950def2eb8cc5f41f1852f1536535ba732f8440c42e26136a292c1f9bd",
   "fetch_complete": true,
-  "notes": "REST fetch of every issue in tezza1971/skillz (issues 1 through 9, no further issues, comment pages complete). Issues 1 through 9 are CLOSED with stateReason COMPLETED. P00 and P01 stay complete. P02 slices 7, 8, and 9 are closed with verification evidence. P02 complete is false until an independent verify-phase pass. The live download evidence is on issue 9.",
+  "notes": "REST fetch of every issue in tezza1971/skillz (issues 1 through 9, no further issues). Issues 1 through 9 are CLOSED with stateReason COMPLETED. P00, P01, and P02 are complete. Independent pass 1 re-checked the pin digest, the offline suite and known-bad control, Shelf checks run 46603857400, and the existing qualification MP3.",
   "phases": [
     {
       "id": "P00",
@@ -184,7 +184,7 @@
       "id": "P02",
       "milestone": "M2",
       "mapped": true,
-      "complete": false,
+      "complete": true,
       "slices": [
         {
           "id": "P02-S01",
@@ -193,12 +193,19 @@
           "title": "[P02-S01] Record the suno-downloader 1.0.0 URL and digest",
           "state": "CLOSED",
           "state_reason": "COMPLETED",
-          "updated_at": "2026-12-01T08:05:48Z",
+          "updated_at": "2026-12-01T08:13:55Z",
           "depends_on": [],
-          "comments": 1,
+          "comments": 2,
           "verification": {
             "revision": "4daf3027d0b1a8d8e6294f5f6aec2fc4de3f6215",
             "evidence": "https://github.com/tezza1971/skillz/issues/7#issuecomment-7304867703",
+            "digest": "881080b9ac37a36b1cb4d46d6d74a156d45175363e6205b97fbf9db8e4ec7ca7",
+            "asset": "https://github.com/qxb3/suno-downloader/releases/download/v1.0.0/suno-downloader-1.0.0-x86_64-unknown-linux-musl.tar.gz"
+          },
+          "independent_verification": {
+            "pass": 1,
+            "revision": "f547f5bcf4aaf1db92c8df551bd8a8ad259ee269",
+            "evidence": "https://github.com/tezza1971/skillz/issues/7#issuecomment-7305045650",
             "digest": "881080b9ac37a36b1cb4d46d6d74a156d45175363e6205b97fbf9db8e4ec7ca7",
             "asset": "https://github.com/qxb3/suno-downloader/releases/download/v1.0.0/suno-downloader-1.0.0-x86_64-unknown-linux-musl.tar.gz"
           },
@@ -211,15 +218,23 @@
           "title": "[P02-S02] Test the Suno wrapper offline and run it in CI",
           "state": "CLOSED",
           "state_reason": "COMPLETED",
-          "updated_at": "2026-12-01T08:06:49Z",
+          "updated_at": "2026-12-01T08:14:01Z",
           "depends_on": [],
-          "comments": 1,
+          "comments": 2,
           "verification": {
             "revision": "9414aba7d1183621baab1e9b82373b24f34b9253",
             "evidence": "https://github.com/tezza1971/skillz/issues/8#issuecomment-7304890032",
             "run": "https://github.com/tezza1971/skillz/actions/runs/46603857400",
             "conclusion": "success",
             "known_bad": "skipped rollback assertion; local and Shelf checks both observed exit 1 with rollback assertion did not run; restored suite exited 0"
+          },
+          "independent_verification": {
+            "pass": 1,
+            "revision": "f547f5bcf4aaf1db92c8df551bd8a8ad259ee269",
+            "evidence": "https://github.com/tezza1971/skillz/issues/8#issuecomment-7305047618",
+            "run": "https://github.com/tezza1971/skillz/actions/runs/46603857400",
+            "conclusion": "success",
+            "known_bad": "python3 suno-audio/scripts/test_download_song.py --skip-rollback-assertion exited 1 with rollback assertion did not run; the real suite exited 0; Shelf checks log shows the same exit 1 then offline tests passed"
           },
           "blocking": null
         },
@@ -230,15 +245,24 @@
           "title": "[P02-S03] Qualify one finished song with the pinned binary",
           "state": "CLOSED",
           "state_reason": "COMPLETED",
-          "updated_at": "2026-12-01T08:08:18Z",
+          "updated_at": "2026-12-01T08:14:07Z",
           "depends_on": ["P02-S01", "P02-S02"],
-          "comments": 1,
+          "comments": 2,
           "verification": {
             "revision": "9414aba7d1183621baab1e9b82373b24f34b9253",
             "evidence": "https://github.com/tezza1971/skillz/issues/9#issuecomment-7304922893",
             "song_url": "https://suno.com/song/67ea102d-52e0-41f1-96bf-746a9d15f498",
             "bytes": 9662059,
             "ffprobe": "codec_name=mp3 and duration=349.320000; embedded cover codec_name=mjpeg",
+            "known_bad": "ffprobe on an empty file exited 1 with Invalid data found when processing input and did not report codec_name=mp3 or a duration"
+          },
+          "independent_verification": {
+            "pass": 1,
+            "revision": "f547f5bcf4aaf1db92c8df551bd8a8ad259ee269",
+            "evidence": "https://github.com/tezza1971/skillz/issues/9#issuecomment-7305049822",
+            "song_url": "https://suno.com/song/67ea102d-52e0-41f1-96bf-746a9d15f498",
+            "bytes": 9662059,
+            "ffprobe": "re-ran ffprobe 7.1.5-0+deb13u1 on the existing MP3; codec_name=mp3, codec_name=mjpeg, duration=349.320000, exit 0",
             "known_bad": "ffprobe on an empty file exited 1 with Invalid data found when processing input and did not report codec_name=mp3 or a duration"
           },
           "blocking": null
