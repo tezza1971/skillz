@@ -39,7 +39,7 @@ A fenced example is not a rewrite candidate. Fixture needles do not punish innoc
 - **Phases:** P02
 - **Depends on:** M0. Independent of M1.
 - **Release criteria:** P02 offline gates pass in CI, and the manual download evidence is linked from the owning slice.
-- **External qualification:** one completed Suno song saved with the pinned 1.0.0 binary (MP3 path, sidecar path, `ffprobe` duration and size). Recorded on the P02 slice that owns the gate. A song that is still generating is out of CI; the offline stand-in is a failing stub of `suno-downloader` that must leave no sidecar behind.
+- **External qualification:** one completed Suno song saved with the pinned 1.0.0 binary (MP3 path, sidecar path, `ffprobe` duration and size). Recorded on P02-S03. A song that is still generating is out of CI; the offline stand-in is a failing stub of `suno-downloader` that must leave no sidecar behind.
 
 ## Phases
 
@@ -67,7 +67,7 @@ A fenced example is not a rewrite candidate. Fixture needles do not punish innoc
   2. **Known-bad:** deleting the fence skip and rerunning the self-test exits non-zero. Restoring it exits 0. Record both.
   3. A canary whose output is `The fund's leverage is four to one, as used in the note.` passes `finance-leverage`. A canary whose output replaces `leverage` with `use` fails. **Known-bad:** widening the needle back to a raw substring makes the `used` canary fail; that failure is the control.
   4. `--metrics` output contains separate prose and in-code counts. A directory argument exits non-zero.
-- **Workslice mappings** — composed 2026-12-01. P01-S02 depends on P01-S01. P01-S03 and P01-S04 have no slice dependencies. No cycles. P02 stays unmapped.
+- **Workslice mappings** — composed 2026-12-01. P01-S02 depends on P01-S01. P01-S03 and P01-S04 have no slice dependencies. No cycles. P02 mappings are in the P02 section.
 
 | ID | Outcome | Depends on | Issue |
 | --- | --- | --- | --- |
@@ -86,4 +86,12 @@ Gate ownership: P01-S01 owns exit gates 1 and 2. P01-S03 owns exit gate 3. P01-S
   1. Offline tests pass with `suno-downloader` not required (stub or absent). CI runs them on `ubuntu-latest`.
   2. **Known-bad:** a stub `suno-downloader` that exits 1 leaves no sidecar and no partial MP3 for that attempt. A test that skips the rollback assertion must fail. Record expected and observed failure.
   3. **External qualification (manual):** one completed song downloaded with the pinned binary. Evidence is both paths, byte size, and `ffprobe` `codec_name=mp3` plus duration. This gate stays open until that run is linked. It is not a GitHub Actions step.
-- **Workslice mappings** — unmapped. Compose at P02 entry. An unmapped phase is unplanned.
+- **Workslice mappings** — composed 2026-12-01. P02-S01 and P02-S02 have no slice dependencies. P02-S03 depends on P02-S01 and P02-S02. No cycles. No finished song URL is documented in this repository; the qualification input is supplied when P02-S03 is run.
+
+| ID | Outcome | Depends on | Issue |
+| --- | --- | --- | --- |
+| P02-S01 | `SKILL.md` records the qxb3 `suno-downloader` 1.0.0 release URL and the expected `.sha256` | — | [#7](https://github.com/tezza1971/skillz/issues/7) |
+| P02-S02 | Offline tests, both output paths, the rollback known-bad, and Shelf checks on `ubuntu-latest` | — | [#8](https://github.com/tezza1971/skillz/issues/8) |
+| P02-S03 | Manual download of one completed song with the pinned binary | P02-S01, P02-S02 | [#9](https://github.com/tezza1971/skillz/issues/9) |
+
+Gate ownership: P02-S01 owns the pin deliverable. P02-S02 owns exit gates 1 and 2. P02-S03 owns exit gate 3 and stays open until the live run is linked.

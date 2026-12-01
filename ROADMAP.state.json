@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "repository": "tezza1971/skillz",
-  "reconciled_at": "2026-12-01T07:46:13Z",
-  "roadmap_sha256": "4a0e161795ef3af8d41326104fb3d0fb4a8b1c70697f18bd6cca9038a093122d",
+  "reconciled_at": "2026-12-01T07:55:52Z",
+  "roadmap_sha256": "3447cf950def2eb8cc5f41f1852f1536535ba732f8440c42e26136a292c1f9bd",
   "fetch_complete": true,
-  "notes": "GraphQL fetch of every issue in tezza1971/skillz (issues 1 through 6, hasNextPage false, comment pages complete). Issues 1 and 2 remain CLOSED with stateReason COMPLETED. Issues 3, 4, 5, and 6 remain CLOSED with stateReason COMPLETED. Independent pass 1 at 6a56ef60a1dcbf0bd9f6287807fd4ed7fc3e2bdf reproduced the P01 gates and known-bad controls and posted evidence. P01 complete is true. P02 stays unmapped. No P02 issues were created.",
+  "notes": "GraphQL fetch of every issue in tezza1971/skillz (issues 1 through 9, hasNextPage false, comment pages complete). Issues 1 and 2 remain CLOSED with stateReason COMPLETED. Issues 3, 4, 5, and 6 remain CLOSED with stateReason COMPLETED. P00 and P01 stay complete. P02 is mapped to open issues 7, 8, and 9. P02 complete is false. No live download evidence is linked.",
   "phases": [
     {
       "id": "P00",
@@ -183,10 +183,49 @@
     {
       "id": "P02",
       "milestone": "M2",
-      "mapped": false,
+      "mapped": true,
       "complete": false,
-      "unplanned": true,
-      "slices": []
+      "slices": [
+        {
+          "id": "P02-S01",
+          "issue": 7,
+          "url": "https://github.com/tezza1971/skillz/issues/7",
+          "title": "[P02-S01] Record the suno-downloader 1.0.0 URL and digest",
+          "state": "OPEN",
+          "state_reason": null,
+          "updated_at": "2026-12-01T07:54:40Z",
+          "depends_on": [],
+          "comments": 0,
+          "verification": null,
+          "blocking": null
+        },
+        {
+          "id": "P02-S02",
+          "issue": 8,
+          "url": "https://github.com/tezza1971/skillz/issues/8",
+          "title": "[P02-S02] Test the Suno wrapper offline and run it in CI",
+          "state": "OPEN",
+          "state_reason": null,
+          "updated_at": "2026-12-01T07:54:43Z",
+          "depends_on": [],
+          "comments": 0,
+          "verification": null,
+          "blocking": null
+        },
+        {
+          "id": "P02-S03",
+          "issue": 9,
+          "url": "https://github.com/tezza1971/skillz/issues/9",
+          "title": "[P02-S03] Qualify one finished song with the pinned binary",
+          "state": "OPEN",
+          "state_reason": null,
+          "updated_at": "2026-12-01T07:54:37Z",
+          "depends_on": ["P02-S01", "P02-S02"],
+          "comments": 0,
+          "verification": null,
+          "blocking": null
+        }
+      ]
     }
   ]
 }
