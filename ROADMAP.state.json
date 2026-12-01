@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "repository": "tezza1971/skillz",
+  "reconciled_at": "2026-12-01T07:16:27Z",
+  "roadmap_sha256": "0f41bfe93c97a89e60b057fdc1d32ac9255567d134f4b97952a7e7fc921dcbbf",
+  "fetch_complete": true,
+  "notes": "GraphQL fetch of every issue in tezza1971/skillz (issues 1 and 2 only). Both are CLOSED with stateReason COMPLETED. P00 complete stays false: implementation evidence is recorded, and independent ndx-verify-phase has not run. No gate-review slice exists to leave open.",
+  "phases": [
+    {
+      "id": "P00",
+      "milestone": "M0",
+      "mapped": true,
+      "complete": false,
+      "slices": [
+        {
+          "id": "P00-S01",
+          "issue": 1,
+          "url": "https://github.com/tezza1971/skillz/issues/1",
+          "title": "[P00-S01] Track the skill shelf in git",
+          "state": "CLOSED",
+          "state_reason": "COMPLETED",
+          "updated_at": "2026-12-01T07:15:02Z",
+          "depends_on": [],
+          "comments": 2,
+          "verification": {
+            "revision": "2623486d2d81bda265e98d9194775d6931d70db4",
+            "evidence": "https://github.com/tezza1971/skillz/issues/1#issuecomment-7303824227",
+            "known_bad": "temp index tree ed610f06d11032eddad60818269031dab4e26031 missing dirty-englishman/SKILL.md; grep -qx exited 1; same check on HEAD exited 0"
+          },
+          "blocking": null
+        },
+        {
+          "id": "P00-S02",
+          "issue": 2,
+          "url": "https://github.com/tezza1971/skillz/issues/2",
+          "title": "[P00-S02] Run shelf checks in GitHub Actions",
+          "state": "CLOSED",
+          "state_reason": "COMPLETED",
+          "updated_at": "2026-12-01T07:16:21Z",
+          "depends_on": ["P00-S01"],
+          "comments": 2,
+          "verification": {
+            "revision": "d00c19538d85f43280a60dd8fcd2479dcc46126e",
+            "evidence": "https://github.com/tezza1971/skillz/issues/2#issuecomment-7303852159",
+            "run": "https://github.com/tezza1971/skillz/actions/runs/46596877069",
+            "conclusion": "success",
+            "known_bad": "prd-bandwidth pass output stripped of mustContain needles; check-pairs --self-test exited 1 with missing exhausted and work; job continued only because the exit was non-zero"
+          },
+          "blocking": null
+        }
+      ]
+    },
+    {
+      "id": "P01",
+      "milestone": "M1",
+      "mapped": false,
+      "complete": false,
+      "unplanned": true,
+      "slices": []
+    },
+    {
+      "id": "P02",
+      "milestone": "M2",
+      "mapped": false,
+      "complete": false,
+      "unplanned": true,
+      "slices": []
+    }
+  ]
+}
