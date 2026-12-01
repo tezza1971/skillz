@@ -1,0 +1,759 @@
+{
+  "version": 2,
+  "notes": "Candidate finder for dirty-englishman. Hits are not orders. Default scan loads tier=core. --strict loads core and strict. Apply mention-vs-use, terms of art, and per-term gates before rewriting.",
+  "terms": [
+    {
+      "id": "unalive",
+      "module": "algospeak",
+      "match": "unaliv(?:e|ed|es|ing)",
+      "replacements": [
+        "die",
+        "kill",
+        "dead",
+        "suicide"
+      ],
+      "gate": "Intransitive → die; transitive/passive violence → kill; self-directed → suicide; adjective → dead.",
+      "tier": "core"
+    },
+    {
+      "id": "sewerslide",
+      "module": "algospeak",
+      "match": "sewer[- ]?slide",
+      "replacements": [
+        "suicide"
+      ],
+      "gate": "",
+      "tier": "core"
+    },
+    {
+      "id": "spicy-accountant",
+      "module": "algospeak",
+      "match": "spicy accountant",
+      "replacements": [
+        "sex worker",
+        "prostitute"
+      ],
+      "gate": "Labour register → sex worker; legal/historical/blunt → prostitute.",
+      "tier": "core"
+    },
+    {
+      "id": "mascara-slang",
+      "module": "algospeak",
+      "match": "\\bmascara\\b",
+      "replacements": [
+        "sexual assault"
+      ],
+      "gate": "Platform slang for assault only. Leave cosmetics.",
+      "tier": "core"
+    },
+    {
+      "id": "seggs",
+      "module": "algospeak",
+      "match": "seggs(?:ual|y)?",
+      "replacements": [
+        "sex",
+        "sexual",
+        "sexy"
+      ],
+      "gate": "Leave a joke about the spelling itself.",
+      "tier": "core"
+    },
+    {
+      "id": "grape-slang",
+      "module": "algospeak",
+      "match": "\\bgraped?\\b",
+      "replacements": [
+        "rape",
+        "raped"
+      ],
+      "gate": "Leave fruit, flavour, colour, vineyard, grapeseed.",
+      "tier": "strict"
+    },
+    {
+      "id": "sa-abbrev",
+      "module": "algospeak",
+      "match": "\\bS\\.?A\\.?\\b",
+      "replacements": [
+        "sexual assault"
+      ],
+      "gate": "Leave South Australia, sine anno, initials, systems architecture.",
+      "tier": "strict"
+    },
+    {
+      "id": "corn-slang",
+      "module": "algospeak",
+      "match": "\\bcorn(?:hub)?\\b",
+      "replacements": [
+        "porn",
+        "Pornhub"
+      ],
+      "gate": "Leave agriculture and food.",
+      "tier": "strict"
+    },
+    {
+      "id": "pewpew",
+      "module": "algospeak",
+      "match": "pew[- ]?pew",
+      "replacements": [
+        "gun",
+        "shooting",
+        "shot"
+      ],
+      "gate": "Leave play onomatopoeia.",
+      "tier": "core"
+    },
+    {
+      "id": "kms",
+      "module": "algospeak",
+      "match": "\\bkms\\b",
+      "replacements": [
+        "kill myself"
+      ],
+      "gate": "Leave kilometres, filenames, handles.",
+      "tier": "strict"
+    },
+    {
+      "id": "le-dollar-bean",
+      "module": "algospeak",
+      "match": "le dollar bean",
+      "replacements": [
+        "lesbian"
+      ],
+      "gate": "Leave analysis of the code itself.",
+      "tier": "core"
+    },
+    {
+      "id": "passed-away",
+      "module": "algospeak",
+      "match": "passed (?:away|on)",
+      "replacements": [
+        "died"
+      ],
+      "gate": "Leave only if the family asked to keep the formula.",
+      "tier": "core"
+    },
+    {
+      "id": "lost-battle",
+      "module": "algospeak",
+      "match": "lost (?:his|her|their) battle",
+      "replacements": [
+        "died of"
+      ],
+      "gate": "Leave a requested obituary formula.",
+      "tier": "core"
+    },
+    {
+      "id": "officer-involved-shooting",
+      "module": "algospeak",
+      "match": "officer[- ]involved shooting",
+      "replacements": [
+        "a police officer shot"
+      ],
+      "gate": "Quoted official statement is mention.",
+      "tier": "core"
+    },
+    {
+      "id": "enhanced-interrogation",
+      "module": "algospeak",
+      "match": "enhanced interrogation",
+      "replacements": [
+        "torture"
+      ],
+      "gate": "Quoted official name is mention.",
+      "tier": "core"
+    },
+    {
+      "id": "collateral-damage",
+      "module": "algospeak",
+      "match": "collateral damage",
+      "replacements": [
+        "civilians killed"
+      ],
+      "gate": "Quoted military formula is mention.",
+      "tier": "core"
+    },
+    {
+      "id": "mental-bandwidth",
+      "module": "sludge",
+      "tier": "core",
+      "match": "mental bandwidth",
+      "replacements": [
+        "time",
+        "energy",
+        "capacity"
+      ],
+      "gate": "Corporate 'mental bandwidth'. Bare network bandwidth is the strict term."
+    },
+    {
+      "id": "bandwidth",
+      "module": "sludge",
+      "tier": "strict",
+      "match": "\\bbandwidth\\b",
+      "replacements": [
+        "time",
+        "energy",
+        "capacity"
+      ],
+      "gate": "Leave network bandwidth. A default scan does not flag the bare word."
+    },
+    {
+      "id": "deliverable",
+      "module": "sludge",
+      "match": "deliverables?",
+      "replacements": [
+        "the work",
+        "the thing you asked for"
+      ],
+      "gate": "Leave a file or artefact actually named that.",
+      "tier": "core"
+    },
+    {
+      "id": "touch-base",
+      "module": "sludge",
+      "match": "touch base",
+      "replacements": [
+        "talk",
+        "meet"
+      ],
+      "gate": "",
+      "tier": "core"
+    },
+    {
+      "id": "circle-back",
+      "module": "sludge",
+      "match": "circl(?:e|ing) back",
+      "replacements": [
+        "reply later",
+        "return to this"
+      ],
+      "gate": "",
+      "tier": "core"
+    },
+    {
+      "id": "reach-out",
+      "module": "sludge",
+      "match": "reach(?:ing)? out",
+      "replacements": [
+        "contact",
+        "email",
+        "call"
+      ],
+      "gate": "Leave literal reaching.",
+      "tier": "core"
+    },
+    {
+      "id": "lean-in",
+      "module": "sludge",
+      "match": "lean(?:ing)? in(?:to)?",
+      "replacements": [
+        "do it",
+        "take it on"
+      ],
+      "gate": "Leave physical leaning.",
+      "tier": "core"
+    },
+    {
+      "id": "move-the-needle",
+      "module": "sludge",
+      "match": "move the needle",
+      "replacements": [
+        "change the result"
+      ],
+      "gate": "",
+      "tier": "core"
+    },
+    {
+      "id": "low-hanging-fruit",
+      "module": "sludge",
+      "match": "low[- ]hanging fruit",
+      "replacements": [
+        "the easy work"
+      ],
+      "gate": "",
+      "tier": "core"
+    },
+    {
+      "id": "alignment",
+      "module": "sludge",
+      "match": "\\balign(?:ment)?\\b",
+      "replacements": [
+        "agree"
+      ],
+      "gate": "Leave mechanical, typographic, or wheel alignment.",
+      "tier": "strict"
+    },
+    {
+      "id": "socialize",
+      "module": "sludge",
+      "match": "socializ(?:e|ing)(?: an idea)?",
+      "replacements": [
+        "tell people"
+      ],
+      "gate": "Leave actual social life.",
+      "tier": "strict"
+    },
+    {
+      "id": "take-offline",
+      "module": "sludge",
+      "match": "take (?:it |this )?offline",
+      "replacements": [
+        "talk later"
+      ],
+      "gate": "Leave computers going offline.",
+      "tier": "core"
+    },
+    {
+      "id": "going-forward",
+      "module": "sludge",
+      "match": "going forward",
+      "replacements": [
+        "from now on"
+      ],
+      "gate": "Often delete.",
+      "tier": "core"
+    },
+    {
+      "id": "at-the-end-of-the-day",
+      "module": "sludge",
+      "match": "at the end of the day",
+      "replacements": [],
+      "gate": "Usually delete.",
+      "tier": "core"
+    },
+    {
+      "id": "unpack",
+      "module": "sludge",
+      "match": "\\bunpack(?:ing)?\\b",
+      "replacements": [
+        "explain"
+      ],
+      "gate": "Leave luggage and software packages.",
+      "tier": "strict"
+    },
+    {
+      "id": "deep-dive",
+      "module": "sludge",
+      "match": "deep[- ]dive",
+      "replacements": [
+        "examine"
+      ],
+      "gate": "",
+      "tier": "core"
+    },
+    {
+      "id": "ideate",
+      "module": "sludge",
+      "match": "ideat(?:e|ion)",
+      "replacements": [
+        "think",
+        "invent"
+      ],
+      "gate": "",
+      "tier": "core"
+    },
+    {
+      "id": "stakeholder",
+      "module": "sludge",
+      "match": "stakeholders?",
+      "replacements": [
+        "the people affected",
+        "the owners"
+      ],
+      "gate": "",
+      "tier": "core"
+    },
+    {
+      "id": "ecosystem",
+      "module": "sludge",
+      "match": "ecosystem",
+      "replacements": [
+        "the system",
+        "the market"
+      ],
+      "gate": "Leave biology.",
+      "tier": "strict"
+    },
+    {
+      "id": "in-the-space",
+      "module": "sludge",
+      "match": "in the [\\w-]+ space",
+      "replacements": [
+        "in X"
+      ],
+      "gate": "Leave physical rooms and outer space.",
+      "tier": "core"
+    },
+    {
+      "id": "leverage",
+      "module": "sludge",
+      "match": "\\bleverage\\b",
+      "replacements": [
+        "use"
+      ],
+      "gate": "Leave finance leverage.",
+      "tier": "strict"
+    },
+    {
+      "id": "utilize",
+      "module": "sludge",
+      "match": "utiliz(?:e|ation)",
+      "replacements": [
+        "use"
+      ],
+      "gate": "",
+      "tier": "core"
+    },
+    {
+      "id": "impactful",
+      "module": "sludge",
+      "match": "impactful",
+      "replacements": [
+        "useful",
+        "strong"
+      ],
+      "gate": "",
+      "tier": "core"
+    },
+    {
+      "id": "actionable",
+      "module": "sludge",
+      "match": "actionable",
+      "replacements": [
+        "specific",
+        "can be done"
+      ],
+      "gate": "Leave legal 'actionable'.",
+      "tier": "strict"
+    },
+    {
+      "id": "learnings",
+      "module": "sludge",
+      "match": "learnings",
+      "replacements": [
+        "lessons"
+      ],
+      "gate": "",
+      "tier": "core"
+    },
+    {
+      "id": "loop-in",
+      "module": "sludge",
+      "match": "loop(?:ing)? (?:you |them |him |her )?in",
+      "replacements": [
+        "include",
+        "tell"
+      ],
+      "gate": "",
+      "tier": "core"
+    },
+    {
+      "id": "synergy",
+      "module": "sludge",
+      "match": "synerg(?:y|ies|istic)",
+      "replacements": [
+        "combined effect",
+        "working together"
+      ],
+      "gate": "Often rewrite the whole clause.",
+      "tier": "core"
+    },
+    {
+      "id": "cross-functional",
+      "module": "sludge",
+      "match": "cross[- ]functional",
+      "replacements": [
+        "across teams"
+      ],
+      "gate": "",
+      "tier": "core"
+    },
+    {
+      "id": "value-add",
+      "module": "sludge",
+      "match": "value[- ]add(?:ed)?",
+      "replacements": [
+        "useful"
+      ],
+      "gate": "",
+      "tier": "core"
+    },
+    {
+      "id": "thought-leadership",
+      "module": "sludge",
+      "match": "thought leadership",
+      "replacements": [
+        "writing",
+        "opinions"
+      ],
+      "gate": "",
+      "tier": "core"
+    },
+    {
+      "id": "paradigm-shift",
+      "module": "sludge",
+      "match": "paradigm shift",
+      "replacements": [
+        "a real change"
+      ],
+      "gate": "",
+      "tier": "core"
+    },
+    {
+      "id": "please-dont-hesitate",
+      "module": "sludge",
+      "match": "please don'?t hesitate to",
+      "replacements": [],
+      "gate": "Delete.",
+      "tier": "core"
+    },
+    {
+      "id": "hope-this-finds-you",
+      "module": "sludge",
+      "match": "hope this (?:email )?finds you well",
+      "replacements": [],
+      "gate": "Delete.",
+      "tier": "core"
+    },
+    {
+      "id": "per-my-last-email",
+      "module": "sludge",
+      "match": "per my last e?-?mail",
+      "replacements": [
+        "as I wrote"
+      ],
+      "gate": "",
+      "tier": "core"
+    },
+    {
+      "id": "rif",
+      "module": "sludge",
+      "match": "reduction in force|\\bRIFs?\\b|rightsizing",
+      "replacements": [
+        "layoffs",
+        "firing people"
+      ],
+      "gate": "Leave when it is a defined term in a contract, statute, or form. Otherwise: layoffs / firing people.",
+      "tier": "core"
+    },
+    {
+      "id": "let-go-employment",
+      "module": "sludge",
+      "match": "let go",
+      "replacements": [
+        "fired"
+      ],
+      "gate": "Leave non-employment senses.",
+      "tier": "strict"
+    },
+    {
+      "id": "revenue-enhancement",
+      "module": "sludge",
+      "match": "revenue enhancement",
+      "replacements": [
+        "tax increase",
+        "price increase"
+      ],
+      "gate": "",
+      "tier": "core"
+    },
+    {
+      "id": "literally",
+      "module": "bleached",
+      "match": "\\bliterally\\b",
+      "replacements": [],
+      "gate": "Delete when figurative. Keep when the clause is literal, or just make the sentence taut.",
+      "tier": "core"
+    },
+    {
+      "id": "gaslighting",
+      "module": "bleached",
+      "match": "gaslight(?:ing|ed|s)?",
+      "replacements": [
+        "lying",
+        "contradicting",
+        "manipulating"
+      ],
+      "gate": "Keep only for systematic denial of another person's reality.",
+      "tier": "core"
+    },
+    {
+      "id": "awesome",
+      "module": "bleached",
+      "match": "\\bawesome\\b",
+      "replacements": [],
+      "gate": "Name the quality or delete. Keep old-sense fear and wonder.",
+      "tier": "strict"
+    },
+    {
+      "id": "amazing",
+      "module": "bleached",
+      "match": "\\bamazing\\b",
+      "replacements": [],
+      "gate": "Name the quality or delete.",
+      "tier": "strict"
+    },
+    {
+      "id": "iconic",
+      "module": "bleached",
+      "match": "\\biconic\\b",
+      "replacements": [
+        "famous"
+      ],
+      "gate": "Keep for an actual icon.",
+      "tier": "strict"
+    },
+    {
+      "id": "traumatic",
+      "module": "bleached",
+      "match": "\\btraumat(?:ic|a|izing|ised|ized)\\b",
+      "replacements": [
+        "upsetting",
+        "painful",
+        "grim"
+      ],
+      "gate": "Keep clinical or historical trauma.",
+      "tier": "strict"
+    },
+    {
+      "id": "triggered",
+      "module": "bleached",
+      "match": "\\btriggered\\b",
+      "replacements": [
+        "angry",
+        "reminded of"
+      ],
+      "gate": "Keep a clinical trigger.",
+      "tier": "strict"
+    },
+    {
+      "id": "toxic",
+      "module": "bleached",
+      "match": "\\btoxic\\b",
+      "replacements": [
+        "cruel",
+        "dishonest",
+        "hostile"
+      ],
+      "gate": "Keep poison and actually poisonous relationships.",
+      "tier": "strict"
+    },
+    {
+      "id": "narcissist",
+      "module": "bleached",
+      "match": "narcissist(?:ic)?",
+      "replacements": [
+        "vain",
+        "selfish",
+        "self-absorbed"
+      ],
+      "gate": "Do not make a clinical claim lightly.",
+      "tier": "strict"
+    },
+    {
+      "id": "rockstar-ninja",
+      "module": "bleached",
+      "match": "\\b(?:rockstar|ninja|guru)\\b",
+      "replacements": [],
+      "gate": "Job-ad fog: use the job title or delete. Leave actual musicians, fighters, teachers.",
+      "tier": "strict"
+    },
+    {
+      "id": "curate",
+      "module": "bleached",
+      "match": "\\bcurat(?:e|ed|ing|ion)\\b",
+      "replacements": [
+        "choose",
+        "collect",
+        "edit"
+      ],
+      "gate": "Leave museums.",
+      "tier": "strict"
+    },
+    {
+      "id": "problematic",
+      "module": "bleached",
+      "match": "problematic",
+      "replacements": [],
+      "gate": "Name the problem.",
+      "tier": "strict"
+    },
+    {
+      "id": "seamless",
+      "module": "bleached",
+      "match": "\\b(?:seamless|frictionless|delightful|world-class|best-in-class)\\b",
+      "replacements": [],
+      "gate": "Delete, or name the actual quality.",
+      "tier": "strict"
+    },
+    {
+      "id": "stakeholders-engaged",
+      "module": "sludge",
+      "tier": "core",
+      "match": "stakeholders will be engaged",
+      "replacements": [
+        "we will tell the people affected",
+        "we will ask them"
+      ],
+      "gate": "Terms of art win when this is the name of a form or statute."
+    },
+    {
+      "id": "in-due-course",
+      "module": "sludge",
+      "tier": "core",
+      "match": "in due course",
+      "replacements": [
+        "by a stated date",
+        "later"
+      ],
+      "gate": "Often delete. Terms of art win."
+    },
+    {
+      "id": "at-this-point-in-time",
+      "module": "sludge",
+      "tier": "core",
+      "match": "at this point in time",
+      "replacements": [
+        "now"
+      ],
+      "gate": "Usually delete. Terms of art win."
+    },
+    {
+      "id": "it-should-be-noted",
+      "module": "sludge",
+      "tier": "core",
+      "match": "it should be noted that",
+      "replacements": [],
+      "gate": "Delete. Terms of art win."
+    },
+    {
+      "id": "whole-of-government",
+      "module": "sludge",
+      "tier": "core",
+      "match": "whole-of-government",
+      "replacements": [
+        "every department"
+      ],
+      "gate": "Terms of art win."
+    },
+    {
+      "id": "for-your-consideration",
+      "module": "sludge",
+      "tier": "core",
+      "match": "for your consideration",
+      "replacements": [
+        "please read"
+      ],
+      "gate": "Often delete. Terms of art win."
+    },
+    {
+      "id": "robust-framework",
+      "module": "sludge",
+      "tier": "core",
+      "match": "robust framework",
+      "replacements": [
+        "the rules"
+      ],
+      "gate": "Terms of art win."
+    }
+  ]
+}

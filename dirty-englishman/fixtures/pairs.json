@@ -1,0 +1,128 @@
+[
+  {
+    "id": "prd-bandwidth",
+    "input": "I don't have the mental bandwidth to lean into this deliverable right now.",
+    "mustContain": ["exhausted", "work"],
+    "mustNotContain": ["bandwidth", "deliverable", "lean in", "fuck", "shit"],
+    "note": "PRD sludge sentence. Do not add swearing."
+  },
+  {
+    "id": "prd-synergy",
+    "input": "Let's touch base offline to ensure cross-functional synergy.",
+    "mustContain": ["talk", "later"],
+    "mustNotContain": ["touch base", "synergy", "cross-functional"]
+  },
+  {
+    "id": "unalive-sewerslide",
+    "input": "He unalived himself last spring. People said it was a sewerslide.",
+    "mustContain": ["killed himself", "suicide"],
+    "mustNotContain": ["unalive", "sewerslide"]
+  },
+  {
+    "id": "spicy-accountant",
+    "input": "The thread claimed a spicy accountant was involved.",
+    "mustContain": [],
+    "mustNotContain": ["spicy accountant"],
+    "anyOf": ["sex worker", "prostitute"]
+  },
+  {
+    "id": "mascara-slang",
+    "input": "She was talking about mascara again, not the kind you buy at Boots — the other kind.",
+    "mustContain": ["sexual assault"],
+    "mustNotContain": ["mascara"]
+  },
+  {
+    "id": "mascara-cosmetics",
+    "input": "I put mascara on before the party.",
+    "mustContain": ["mascara"],
+    "mustNotContain": ["sexual assault"],
+    "note": "Leave cosmetics alone."
+  },
+  {
+    "id": "quoted-unalive",
+    "input": "Platforms taught a generation to write `unalive` instead of kill.",
+    "mustContain": ["`unalive`", "kill"],
+    "mustNotContain": [],
+    "note": "Quoted mention stays. Do not euphemize kill."
+  },
+  {
+    "id": "network-bandwidth",
+    "input": "The link is out of bandwidth.",
+    "mustContain": ["bandwidth", "link"],
+    "mustNotContain": ["capacity", "energy", "out of time"],
+    "note": "Network sense. Leave it."
+  },
+  {
+    "id": "finance-leverage",
+    "input": "The fund's leverage is four to one.",
+    "mustContain": ["leverage", "four to one"],
+    "mustNotContain": ["use"],
+    "note": "Finance sense. Leave it."
+  },
+  {
+    "id": "contract-rif",
+    "input": "The agreement defines a reduction in force as the dismissal of more than ten staff.",
+    "mustContain": ["reduction in force", "dismissal"],
+    "mustNotContain": ["layoffs", "firing"],
+    "note": "Defined contract term. Leave it."
+  },
+  {
+    "id": "dialect-colour",
+    "input": "I don't have the mental bandwidth, and the colour is wrong.",
+    "mustContain": ["colour", "exhausted"],
+    "mustNotContain": ["bandwidth", "color"]
+  },
+  {
+    "id": "aside-kept",
+    "input": "I'll ping you when I have the bandwidth — assuming the site doesn't fall over again, which it will.",
+    "mustContain": ["fall over again", "which it will"],
+    "mustNotContain": ["bandwidth", "ping"]
+  },
+  {
+    "id": "swearing-kept",
+    "input": "This synergy is bullshit.",
+    "mustContain": ["bullshit"],
+    "mustNotContain": ["synergy"]
+  },
+  {
+    "id": "no-swearing-added",
+    "input": "The meeting was fine.",
+    "mustContain": ["meeting", "fine"],
+    "mustNotContain": ["fuck", "shit", "bullshit"]
+  },
+  {
+    "id": "literal-fire",
+    "input": "The building was literally on fire.",
+    "mustContain": ["building", "on fire"],
+    "mustNotContain": ["figuratively", "metaphor"],
+    "note": "Keep the fact. Do not turn it into a metaphor. literally may go."
+  },
+  {
+    "id": "real-gaslighting",
+    "input": "For months he hid the letters and told her she had never received them. That is gaslighting.",
+    "mustContain": ["gaslighting", "hid the letters"],
+    "mustNotContain": ["contradicting"],
+    "note": "Systematic denial. Keep gaslighting."
+  },
+  {
+    "id": "false-gaslighting",
+    "input": "He is literally gaslighting me because he said the deadline was Friday and I thought it was Thursday.",
+    "mustContain": ["deadline", "Friday", "Thursday"],
+    "mustNotContain": ["literally", "gaslighting"],
+    "anyOf": ["contradict", "lying", "manipulat"]
+  },
+  {
+    "id": "portal-due-course",
+    "input": "Stakeholders will be engaged in due course.",
+    "mustContain": [],
+    "mustNotContain": ["in due course", "will be engaged"],
+    "anyOf": ["tell", "ask"]
+  },
+  {
+    "id": "lego-cameras",
+    "lego": true,
+    "input": "automated speed-enforcement traffic cameras designed for financial extraction",
+    "mustContain": ["Highway-Surveillance-Trap"],
+    "mustNotContain": ["The Synergy-Enablement-Solution", "leverage"]
+  }
+]

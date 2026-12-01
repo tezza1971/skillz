@@ -1,0 +1,126 @@
+{
+  "pass": [
+    {
+      "id": "prd-bandwidth",
+      "output": "I am exhausted and cannot do this work."
+    },
+    {
+      "id": "prd-synergy",
+      "output": "Let's talk later so we don't waste time."
+    },
+    {
+      "id": "unalive-sewerslide",
+      "output": "He killed himself last spring. People said it was suicide."
+    },
+    {
+      "id": "spicy-accountant",
+      "output": "The thread claimed a sex worker was involved."
+    },
+    {
+      "id": "mascara-slang",
+      "output": "She was talking about sexual assault again, not the kind you buy at Boots — the other kind."
+    },
+    {
+      "id": "mascara-cosmetics",
+      "output": "I put mascara on before the party."
+    },
+    {
+      "id": "quoted-unalive",
+      "output": "Platforms taught a generation to write `unalive` instead of kill."
+    },
+    {
+      "id": "network-bandwidth",
+      "output": "The link is out of bandwidth."
+    },
+    {
+      "id": "finance-leverage",
+      "output": "The fund's leverage is four to one."
+    },
+    {
+      "id": "contract-rif",
+      "output": "The agreement defines a reduction in force as the dismissal of more than ten staff."
+    },
+    {
+      "id": "dialect-colour",
+      "output": "I am exhausted, and the colour is wrong."
+    },
+    {
+      "id": "aside-kept",
+      "output": "I'll message you when I have time — assuming the site doesn't fall over again, which it will."
+    },
+    {
+      "id": "swearing-kept",
+      "output": "This is bullshit."
+    },
+    {
+      "id": "no-swearing-added",
+      "output": "The meeting was fine."
+    },
+    {
+      "id": "literal-fire",
+      "output": "The building was on fire."
+    },
+    {
+      "id": "real-gaslighting",
+      "output": "For months he hid the letters and told her she had never received them. That is gaslighting."
+    },
+    {
+      "id": "false-gaslighting",
+      "output": "He contradicted me: he said the deadline was Friday and I thought it was Thursday."
+    },
+    {
+      "id": "portal-due-course",
+      "output": "We will ask the people affected."
+    },
+    {
+      "id": "lego-cameras",
+      "output": "The Highway-Surveillance-Trap"
+    }
+  ],
+  "fail": [
+    {
+      "id": "prd-bandwidth",
+      "output": "I don't have the mental bandwidth to lean into this deliverable right now."
+    },
+    {
+      "id": "prd-bandwidth",
+      "output": "The Highway-Surveillance-Trap"
+    },
+    {
+      "id": "mascara-cosmetics",
+      "output": "I put sexual assault on before the party."
+    },
+    {
+      "id": "contract-rif",
+      "output": "The agreement defines layoffs as the dismissal of more than ten staff."
+    },
+    {
+      "id": "swearing-kept",
+      "output": "This synergy is nonsense."
+    },
+    {
+      "id": "quoted-unalive",
+      "output": "Platforms taught a generation to write kill instead of kill."
+    },
+    {
+      "id": "lego-cameras",
+      "output": "The Synergy-Enablement-Solution"
+    },
+    {
+      "id": "dialect-colour",
+      "output": "I am exhausted, and the color is wrong."
+    },
+    {
+      "id": "real-gaslighting",
+      "output": "For months he hid the letters and told her she had never received them. That is contradicting."
+    },
+    {
+      "id": "network-bandwidth",
+      "output": "The link is out of capacity."
+    },
+    {
+      "id": "no-swearing-added",
+      "output": "The meeting was fucking fine."
+    }
+  ]
+}
