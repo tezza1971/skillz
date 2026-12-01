@@ -62,3 +62,27 @@ jobs:
 
       - name: py_compile download_song.py
         run: python3 -m py_compile suno-audio/scripts/download_song.py
+
+      - name: Known-bad skipped rollback assertion
+        run: |
+          set -euo pipefail
+          set +e
+          python3 suno-audio/scripts/test_download_song.py --skip-rollback-assertion >"$RUNNER_TEMP/suno-known-bad.out" 2>"$RUNNER_TEMP/suno-known-bad.err"
+          status=$?
+          set -e
+          echo "known-bad stdout:"
+          cat "$RUNNER_TEMP/suno-known-bad.out"
+          echo "known-bad stderr:"
+          cat "$RUNNER_TEMP/suno-known-bad.err"
+          echo "known-bad observed exit: $status"
+          if [ "$status" -eq 0 ]; then
+            echo "known-bad control failed: skipped rollback assertion exited 0"
+            exit 1
+          fi
+          if ! grep -q 'rollback assertion did not run' "$RUNNER_TEMP/suno-known-bad.err"; then
+            echo "known-bad control failed: expected the rollback assertion to be reported missing"
+            exit 1
+          fi
+
+      - name: suno offline tests
+        run: python3 suno-audio/scripts/test_download_song.py

@@ -138,14 +138,24 @@ def main():
         else:
             directory = (args.output_dir or Path.cwd()).resolve(strict=True)
             with reserve_sidecar(directory, clip.get("title") or "") as (mp3, output):
-                subprocess.run(["suno-downloader", clip_id, "-o", str(mp3)], check=True)
+                try:
+                    subprocess.run(
+                        ["suno-downloader", clip_id, "-o", str(mp3)],
+                        check=True,
+                    )
+                except subprocess.CalledProcessError:
+                    # The sidecar context manager removes the reserved Markdown.
+                    # A non-zero downloader can still leave the partial MP3.
+                    mp3.unlink(missing_ok=True)
+                    raise
                 output.write(content)
     except subprocess.CalledProcessError as error:
         parser.exit(1, f"{parser.prog}: {error.cmd[0]} exited with status {error.returncode}\n")
     except (OSError, ValueError) as error:
         parser.exit(1, f"{parser.prog}: {error}\n")
 
-    print(f"Saved {mp3.with_suffix('.md')}")
+    print(f"MP3: {mp3}")
+    print(f"Sidecar: {mp3.with_suffix('.md')}")
 
 
 if __name__ == "__main__":
