@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "repository": "tezza1971/skillz",
-  "reconciled_at": "2026-12-01T07:16:27Z",
+  "reconciled_at": "2026-12-01T07:20:20Z",
   "roadmap_sha256": "0f41bfe93c97a89e60b057fdc1d32ac9255567d134f4b97952a7e7fc921dcbbf",
   "fetch_complete": true,
-  "notes": "GraphQL fetch of every issue in tezza1971/skillz (issues 1 and 2 only). Both are CLOSED with stateReason COMPLETED. P00 complete stays false: implementation evidence is recorded, and independent ndx-verify-phase has not run. No gate-review slice exists to leave open.",
+  "notes": "GraphQL fetch of every issue in tezza1971/skillz (issues 1 and 2 only). Both are CLOSED with stateReason COMPLETED. Independent ndx-verify-phase pass 1 at 7099e514bfcc8b49f07c6f0071cdf49020740b5f is PHASE_CLEAN: gate paths present, check-ignore exit 1, missing-SKILL.md grep exit 1, broken pair canary exit 1, real self-tests and py_compile exit 0, Actions run 46597097267 success on that SHA with the skill trees. No open findings. phase-fix-P00.md was absent. P01 and P02 stay unmapped.",
   "phases": [
     {
       "id": "P00",
       "milestone": "M0",
       "mapped": true,
-      "complete": false,
+      "complete": true,
       "slices": [
         {
           "id": "P00-S01",
@@ -19,13 +19,19 @@
           "title": "[P00-S01] Track the skill shelf in git",
           "state": "CLOSED",
           "state_reason": "COMPLETED",
-          "updated_at": "2026-12-01T07:15:02Z",
+          "updated_at": "2026-12-01T07:20:19Z",
           "depends_on": [],
-          "comments": 2,
+          "comments": 3,
           "verification": {
             "revision": "2623486d2d81bda265e98d9194775d6931d70db4",
             "evidence": "https://github.com/tezza1971/skillz/issues/1#issuecomment-7303824227",
             "known_bad": "temp index tree ed610f06d11032eddad60818269031dab4e26031 missing dirty-englishman/SKILL.md; grep -qx exited 1; same check on HEAD exited 0"
+          },
+          "independent_verification": {
+            "pass": 1,
+            "revision": "7099e514bfcc8b49f07c6f0071cdf49020740b5f",
+            "evidence": "https://github.com/tezza1971/skillz/issues/1#issuecomment-7303935936",
+            "known_bad": "temp index tree 09b21a3b07fc17f143a50063a1bdc6ef4e5e983d missing dirty-englishman/SKILL.md; grep -qx exited 1; same check on HEAD exited 0"
           },
           "blocking": null
         },
@@ -36,15 +42,23 @@
           "title": "[P00-S02] Run shelf checks in GitHub Actions",
           "state": "CLOSED",
           "state_reason": "COMPLETED",
-          "updated_at": "2026-12-01T07:16:21Z",
+          "updated_at": "2026-12-01T07:20:20Z",
           "depends_on": ["P00-S01"],
-          "comments": 2,
+          "comments": 3,
           "verification": {
             "revision": "d00c19538d85f43280a60dd8fcd2479dcc46126e",
             "evidence": "https://github.com/tezza1971/skillz/issues/2#issuecomment-7303852159",
             "run": "https://github.com/tezza1971/skillz/actions/runs/46596877069",
             "conclusion": "success",
             "known_bad": "prd-bandwidth pass output stripped of mustContain needles; check-pairs --self-test exited 1 with missing exhausted and work; job continued only because the exit was non-zero"
+          },
+          "independent_verification": {
+            "pass": 1,
+            "revision": "7099e514bfcc8b49f07c6f0071cdf49020740b5f",
+            "evidence": "https://github.com/tezza1971/skillz/issues/2#issuecomment-7303936452",
+            "run": "https://github.com/tezza1971/skillz/actions/runs/46597097267",
+            "conclusion": "success",
+            "known_bad": "Actions log and a local replay both show missing exhausted and work with check-pairs --self-test exit 1; real self-tests and py_compile exited 0"
           },
           "blocking": null
         }
