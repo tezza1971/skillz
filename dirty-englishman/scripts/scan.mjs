@@ -52,15 +52,38 @@ function inSpans(index, spans) {
   return spans.some((s) => index >= s.start && index < s.end);
 }
 
+function applyFenceSkip(lines) {
+  let open = null;
+  return lines.map((line) => {
+    const fence = /^( {0,3})(`{3,}|~{3,})(.*)$/.exec(line);
+    if (fence) {
+      const token = fence[2];
+      const rest = fence[3];
+      if (!open) {
+        open = { char: token[0], len: token.length };
+        return { line, inFence: true };
+      }
+      if (token[0] === open.char && token.length >= open.len && !/\S/.test(rest)) {
+        open = null;
+        return { line, inFence: true };
+      }
+    }
+    return { line, inFence: open !== null };
+  });
+}
+
 function scanText(text, terms, sourceLabel) {
   const hits = [];
-  const lines = text.split(/\n/);
-  for (let i = 0; i < lines.length; i++) {
-    const { line, codeSpans } = stripInlineCodeSpans(lines[i]);
+  const classified = applyFenceSkip(text.split(/\n/));
+  for (let i = 0; i < classified.length; i++) {
+    const { line, inFence } = classified[i];
+    const { codeSpans } = stripInlineCodeSpans(line);
     for (const term of terms) {
       term.re.lastIndex = 0;
       let m;
       while ((m = term.re.exec(line)) !== null) {
+        // Fence skip: a fenced line is code, so it is not a prose hit.
+        const inCode = inFence || inSpans(m.index, codeSpans);
         hits.push({
           file: sourceLabel,
           line: i + 1,
@@ -71,7 +94,7 @@ function scanText(text, terms, sourceLabel) {
           match: m[0],
           replacements: term.replacements,
           gate: term.gate,
-          inCode: inSpans(m.index, codeSpans),
+          inCode,
         });
         if (m[0].length === 0) term.re.lastIndex++;
       }
@@ -118,6 +141,28 @@ function formatMetrics(beforePath, afterPath, terms) {
   ].join("\n");
 }
 
+function fencedUnaliveLine(text) {
+  const lines = text.split(/\n/);
+  let open = null;
+  for (let i = 0; i < lines.length; i++) {
+    const fence = /^( {0,3})(`{3,}|~{3,})(.*)$/.exec(lines[i]);
+    if (fence) {
+      const token = fence[2];
+      const rest = fence[3];
+      if (!open) {
+        open = { char: token[0], len: token.length };
+        continue;
+      }
+      if (token[0] === open.char && token.length >= open.len && !/\S/.test(rest)) {
+        open = null;
+        continue;
+      }
+    }
+    if (open && lines[i] === "unalive") return i + 1;
+  }
+  return 0;
+}
+
 function fail(message, hits) {
   console.error(message);
   if (hits) console.error(formatText(hits));
@@ -149,10 +194,24 @@ function selfTest() {
   }
 
   const mascaraHits = hits.filter((h) => h.id === "mascara-slang");
-  const quotedUnaliveInCode = hits.filter((h) => h.id === "unalive" && h.inCode);
   if (mascaraHits.length === 0) fail("self-test fail: expected a mascara candidate");
-  if (quotedUnaliveInCode.length === 0) {
-    fail("self-test fail: expected a code-span unalive hit");
+
+  const sampleText = readFileSync(sample, "utf8");
+  const sampleLines = sampleText.split(/\n/);
+  const inlineLine = sampleLines.findIndex((line) => line.includes("`unalive`"));
+  if (inlineLine < 0) fail("self-test fail: fixture missing an inline unalive span");
+  const inlineUnalive = hits.find(
+    (h) => h.id === "unalive" && h.line === inlineLine + 1 && h.inCode,
+  );
+  if (!inlineUnalive) fail("self-test fail: expected a code-span unalive hit");
+
+  const fencedLine = fencedUnaliveLine(sampleText);
+  if (!fencedLine) fail("self-test fail: fixture missing a fenced unalive line");
+  const fencedProse = hits.filter(
+    (h) => h.id === "unalive" && h.line === fencedLine && !h.inCode,
+  );
+  if (fencedProse.length) {
+    fail("self-test fail: fenced unalive is a prose hit", fencedProse);
   }
 
   const strictHits = scanFile(sample, allTerms);

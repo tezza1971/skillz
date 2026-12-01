@@ -13,3 +13,7 @@ Platforms taught a generation to write `unalive` instead of kill.
 
 The link is out of bandwidth.
 South Australia is SA. I ate a grape. That was awesome.
+
+```
+unalive
+```
