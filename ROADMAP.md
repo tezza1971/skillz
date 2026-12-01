@@ -67,7 +67,16 @@ A fenced example is not a rewrite candidate. Fixture needles do not punish innoc
   2. **Known-bad:** deleting the fence skip and rerunning the self-test exits non-zero. Restoring it exits 0. Record both.
   3. A canary whose output is `The fund's leverage is four to one, as used in the note.` passes `finance-leverage`. A canary whose output replaces `leverage` with `use` fails. **Known-bad:** widening the needle back to a raw substring makes the `used` canary fail; that failure is the control.
   4. `--metrics` output contains separate prose and in-code counts. A directory argument exits non-zero.
-- **Workslice mappings** — unmapped. Compose at P01 entry. An unmapped phase is unplanned.
+- **Workslice mappings** — composed 2026-12-01. P01-S02 depends on P01-S01. P01-S03 and P01-S04 have no slice dependencies. No cycles. P02 stays unmapped.
+
+| ID | Outcome | Depends on | Issue |
+| --- | --- | --- | --- |
+| P01-S01 | Fenced code is not a prose hit; inline code stays marked code | — | [#3](https://github.com/tezza1971/skillz/issues/3) |
+| P01-S02 | `--metrics` splits prose and in-code hits; a directory argument exits non-zero | P01-S01 | [#6](https://github.com/tezza1971/skillz/issues/6) |
+| P01-S03 | Needle `use` is not a substring of `used` or `house`; swapping `leverage` for `use` still fails | — | [#4](https://github.com/tezza1971/skillz/issues/4) |
+| P01-S04 | `low-hanging-fruit` has an explicit gate or moves to `strict`, written on the row | — | [#5](https://github.com/tezza1971/skillz/issues/5) |
+
+Gate ownership: P01-S01 owns exit gates 1 and 2. P01-S03 owns exit gate 3. P01-S02 owns exit gate 4. P01-S04 owns the lexicon-row deliverable.
 
 ### P02 — Pin and test the Suno wrapper
 

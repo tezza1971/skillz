@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "repository": "tezza1971/skillz",
-  "reconciled_at": "2026-12-01T07:20:20Z",
-  "roadmap_sha256": "0f41bfe93c97a89e60b057fdc1d32ac9255567d134f4b97952a7e7fc921dcbbf",
+  "reconciled_at": "2026-12-01T07:29:00Z",
+  "roadmap_sha256": "4a0e161795ef3af8d41326104fb3d0fb4a8b1c70697f18bd6cca9038a093122d",
   "fetch_complete": true,
-  "notes": "GraphQL fetch of every issue in tezza1971/skillz (issues 1 and 2 only). Both are CLOSED with stateReason COMPLETED. Independent ndx-verify-phase pass 1 at 7099e514bfcc8b49f07c6f0071cdf49020740b5f is PHASE_CLEAN: gate paths present, check-ignore exit 1, missing-SKILL.md grep exit 1, broken pair canary exit 1, real self-tests and py_compile exit 0, Actions run 46597097267 success on that SHA with the skill trees. No open findings. phase-fix-P00.md was absent. P01 and P02 stay unmapped.",
+  "notes": "GraphQL fetch of every issue in tezza1971/skillz (issues 1 through 6, hasNextPage false, comment pages complete). Issues 1 and 2 remain CLOSED with stateReason COMPLETED and the same evidence comments as the prior snapshot, so P00 stays complete. Issues 3 through 6 are OPEN, authored by ndx-agent, with no comments. P01 is mapped and not complete. P02 stays unmapped. No P02 issues were created.",
   "phases": [
     {
       "id": "P00",
@@ -67,10 +67,62 @@
     {
       "id": "P01",
       "milestone": "M1",
-      "mapped": false,
+      "mapped": true,
       "complete": false,
-      "unplanned": true,
-      "slices": []
+      "slices": [
+        {
+          "id": "P01-S01",
+          "issue": 3,
+          "url": "https://github.com/tezza1971/skillz/issues/3",
+          "title": "[P01-S01] Keep fenced code out of scanner prose hits",
+          "state": "OPEN",
+          "state_reason": null,
+          "updated_at": "2026-12-01T07:28:02Z",
+          "depends_on": [],
+          "comments": 0,
+          "verification": null,
+          "blocking": null
+        },
+        {
+          "id": "P01-S02",
+          "issue": 6,
+          "url": "https://github.com/tezza1971/skillz/issues/6",
+          "title": "[P01-S02] Report prose and in-code hits separately",
+          "state": "OPEN",
+          "state_reason": null,
+          "updated_at": "2026-12-01T07:27:25Z",
+          "depends_on": ["P01-S01"],
+          "comments": 0,
+          "verification": null,
+          "blocking": null
+        },
+        {
+          "id": "P01-S03",
+          "issue": 4,
+          "url": "https://github.com/tezza1971/skillz/issues/4",
+          "title": "[P01-S03] Stop the use needle matching used and house",
+          "state": "OPEN",
+          "state_reason": null,
+          "updated_at": "2026-12-01T07:27:09Z",
+          "depends_on": [],
+          "comments": 0,
+          "verification": null,
+          "blocking": null
+        },
+        {
+          "id": "P01-S04",
+          "issue": 5,
+          "url": "https://github.com/tezza1971/skillz/issues/5",
+          "title": "[P01-S04] Record the low-hanging-fruit lexicon choice",
+          "state": "OPEN",
+          "state_reason": null,
+          "updated_at": "2026-12-01T07:27:11Z",
+          "depends_on": [],
+          "comments": 0,
+          "verification": null,
+          "blocking": null
+        }
+      ]
     },
     {
       "id": "P02",
