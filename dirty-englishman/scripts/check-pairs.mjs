@@ -33,7 +33,13 @@ function loadJson(path) {
 }
 
 function contains(hay, needle) {
-  return String(hay).toLowerCase().includes(String(needle).toLowerCase());
+  const text = String(hay);
+  const term = String(needle);
+  // The needle "use" is a whole word. A substring match hits used, house, and user.
+  if (term.toLowerCase() === "use") {
+    return new RegExp(`\\b${term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i").test(text);
+  }
+  return text.toLowerCase().includes(term.toLowerCase());
 }
 
 function violations(pair, output) {
@@ -112,6 +118,33 @@ function selfTest(pairs) {
     const found = violations(pair, row.output ?? "");
     if (found.length === 0) {
       unexpected.push(`${row.id}: fail canary was accepted: ${JSON.stringify(row.output)}`);
+    }
+  }
+  const finance = byId.get("finance-leverage");
+  if (!finance) {
+    unexpected.push("finance-leverage: missing pair");
+  } else {
+    for (const output of [
+      "The fund's leverage is four to one, at the house.",
+      "The fund's leverage is four to one, for the user.",
+    ]) {
+      const problems = violations(finance, output);
+      if (problems.length) {
+        unexpected.push(`finance-leverage: innocent output rejected: ${problems.join("; ")}`);
+      }
+    }
+    const swap = failCases.find(
+      (row) => row.id === "finance-leverage" && String(row.output).includes(" use "),
+    );
+    if (!swap) {
+      unexpected.push("finance-leverage: missing use-swap fail canary");
+    } else {
+      const problems = violations(finance, swap.output ?? "");
+      if (!problems.some((problem) => problem === 'forbidden "use"')) {
+        unexpected.push(
+          `finance-leverage: use swap missing forbidden "use": ${problems.join("; ") || "(none)"}`,
+        );
+      }
     }
   }
   if (unexpected.length) {

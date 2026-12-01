@@ -34,7 +34,7 @@
     },
     {
       "id": "finance-leverage",
-      "output": "The fund's leverage is four to one."
+      "output": "The fund's leverage is four to one, as used in the note."
     },
     {
       "id": "contract-rif",
@@ -117,6 +117,10 @@
     {
       "id": "network-bandwidth",
       "output": "The link is out of capacity."
+    },
+    {
+      "id": "finance-leverage",
+      "output": "The fund's use is four to one."
     },
     {
       "id": "no-swearing-added",
