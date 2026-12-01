@@ -214,6 +214,32 @@ function selfTest() {
     fail("self-test fail: fenced unalive is a prose hit", fencedProse);
   }
 
+  const lexicon = JSON.parse(readFileSync(lexiconPath, "utf8"));
+  const fruit = lexicon.terms.find((row) => row && row.id === "low-hanging-fruit");
+  if (!fruit) fail("self-test fail: low-hanging-fruit row missing");
+  const fruitGate = String(fruit.gate ?? "").trim();
+  const fruitTier = fruit.tier ?? "core";
+  if (fruitTier === "core" && fruitGate === "") {
+    fail("self-test fail: low-hanging-fruit is core with an empty gate");
+  }
+  if (!/[.!?]/.test(fruitGate)) {
+    fail("self-test fail: low-hanging-fruit row has no choice sentence");
+  }
+  if (fruitTier === "core") {
+    const probe = scanText("Ship the low-hanging fruit first.", coreTerms, "<probe>");
+    const fruitHit = probe.find((h) => h.id === "low-hanging-fruit" && !h.inCode);
+    if (!fruitHit) fail("self-test fail: low-hanging-fruit missing from the default scan");
+    if (!fruitHit.gate) fail("self-test fail: low-hanging-fruit hit has no gate");
+    if (!formatText([fruitHit]).includes(`[${fruitHit.gate}]`)) {
+      fail("self-test fail: low-hanging-fruit gate is not shown");
+    }
+  } else if (fruitTier === "strict") {
+    const probe = scanText("Ship the low-hanging fruit first.", coreTerms, "<probe>");
+    if (probe.some((h) => h.id === "low-hanging-fruit")) {
+      fail("self-test fail: strict low-hanging-fruit appeared on the default scan");
+    }
+  }
+
   const strictHits = scanFile(sample, allTerms);
   const strictIds = new Set(strictHits.map((h) => h.id));
   const strictMissing = strictOnly.filter((id) => !strictIds.has(id));
