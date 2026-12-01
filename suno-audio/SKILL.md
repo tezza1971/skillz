@@ -14,7 +14,13 @@ Set `skill_dir` to the absolute path of the directory containing this `SKILL.md`
 
 The helper requires `python3`, `curl`, `suno-downloader` (tested with 1.0.0), and `ffmpeg` on `PATH`. Use `ffprobe` to verify the output. Share links and unlisted song links both work without a Suno account.
 
-Source and upgrades: [qxb3/suno-downloader](https://github.com/qxb3/suno-downloader) releases. Choose the release archive for the host platform and verify its `.sha256` before installing the binary on `PATH`.
+Source and upgrades: [qxb3/suno-downloader 1.0.0](https://github.com/qxb3/suno-downloader/releases/tag/v1.0.0). This shelf pins the x86_64 linux musl archive used on `ubuntu-latest`:
+
+- Archive: `https://github.com/qxb3/suno-downloader/releases/download/v1.0.0/suno-downloader-1.0.0-x86_64-unknown-linux-musl.tar.gz`
+- Expected `.sha256`: `881080b9ac37a36b1cb4d46d6d74a156d45175363e6205b97fbf9db8e4ec7ca7`
+- Published checksum file: `https://github.com/qxb3/suno-downloader/releases/download/v1.0.0/suno-downloader-1.0.0-x86_64-unknown-linux-musl.tar.gz.sha256`
+
+Verify that digest against the archive before installing the binary on `PATH`. Do not substitute the `.deb`, `.rpm`, or aarch64 archive.
 
 Do not fetch `https://cdn1.suno.ai/<id>.mp3`. That URL returns 403. Do not write a replacement decryptor; use this binary.
 
