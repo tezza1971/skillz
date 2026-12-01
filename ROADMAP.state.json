@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "repository": "tezza1971/skillz",
-  "reconciled_at": "2026-12-01T07:29:00Z",
+  "reconciled_at": "2026-12-01T07:39:17Z",
   "roadmap_sha256": "4a0e161795ef3af8d41326104fb3d0fb4a8b1c70697f18bd6cca9038a093122d",
   "fetch_complete": true,
-  "notes": "GraphQL fetch of every issue in tezza1971/skillz (issues 1 through 6, hasNextPage false, comment pages complete). Issues 1 and 2 remain CLOSED with stateReason COMPLETED and the same evidence comments as the prior snapshot, so P00 stays complete. Issues 3 through 6 are OPEN, authored by ndx-agent, with no comments. P01 is mapped and not complete. P02 stays unmapped. No P02 issues were created.",
+  "notes": "GraphQL fetch of every issue in tezza1971/skillz (issues 1 through 6, hasNextPage false, comment pages complete). Issues 1 and 2 remain CLOSED with stateReason COMPLETED. Issues 3, 4, 5, and 6 are CLOSED with stateReason COMPLETED and one evidence comment each. P01 complete stays false: implementation slices are done, and independent phase-exit review has not run. P02 stays unmapped. No P02 issues were created.",
   "phases": [
     {
       "id": "P00",
@@ -75,12 +75,18 @@
           "issue": 3,
           "url": "https://github.com/tezza1971/skillz/issues/3",
           "title": "[P01-S01] Keep fenced code out of scanner prose hits",
-          "state": "OPEN",
-          "state_reason": null,
-          "updated_at": "2026-12-01T07:28:02Z",
+          "state": "CLOSED",
+          "state_reason": "COMPLETED",
+          "updated_at": "2026-12-01T07:37:54Z",
           "depends_on": [],
-          "comments": 0,
-          "verification": null,
+          "comments": 1,
+          "verification": {
+            "revision": "07cd8dcc6197e50c01b8a2bd31648244c7814912",
+            "evidence": "https://github.com/tezza1971/skillz/issues/3#issuecomment-7304292079",
+            "run": "https://github.com/tezza1971/skillz/actions/runs/46599549912",
+            "conclusion": "success",
+            "known_bad": "fence skip removed so inCode used only inline spans; scan --self-test exited 1 with fenced unalive as a prose hit on scan-sample.md:18; restored skip exited 0"
+          },
           "blocking": null
         },
         {
@@ -88,12 +94,18 @@
           "issue": 6,
           "url": "https://github.com/tezza1971/skillz/issues/6",
           "title": "[P01-S02] Report prose and in-code hits separately",
-          "state": "OPEN",
-          "state_reason": null,
-          "updated_at": "2026-12-01T07:27:25Z",
+          "state": "CLOSED",
+          "state_reason": "COMPLETED",
+          "updated_at": "2026-12-01T07:39:06Z",
           "depends_on": ["P01-S01"],
-          "comments": 0,
-          "verification": null,
+          "comments": 1,
+          "verification": {
+            "revision": "4e4ff5ed35bd235348c77d7b39c92c147e57e323",
+            "evidence": "https://github.com/tezza1971/skillz/issues/6#issuecomment-7304315722",
+            "run": "https://github.com/tezza1971/skillz/actions/runs/46599981656",
+            "conclusion": "success",
+            "known_bad": "prose_hits collapsed to 15 against prose 13 exited 1; skip-and-continue directory path made self-test exit 1 and the fixtures directory exit 0; restored split and non-zero directory exit"
+          },
           "blocking": null
         },
         {
@@ -101,12 +113,18 @@
           "issue": 4,
           "url": "https://github.com/tezza1971/skillz/issues/4",
           "title": "[P01-S03] Stop the use needle matching used and house",
-          "state": "OPEN",
-          "state_reason": null,
-          "updated_at": "2026-12-01T07:27:09Z",
+          "state": "CLOSED",
+          "state_reason": "COMPLETED",
+          "updated_at": "2026-12-01T07:37:57Z",
           "depends_on": [],
-          "comments": 0,
-          "verification": null,
+          "comments": 1,
+          "verification": {
+            "revision": "14fc2cb108fd44291b78cd881b325a21024341f9",
+            "evidence": "https://github.com/tezza1971/skillz/issues/4#issuecomment-7304293195",
+            "run": "https://github.com/tezza1971/skillz/actions/runs/46599727716",
+            "conclusion": "success",
+            "known_bad": "use needle widened to includes; check-pairs --self-test exited 1 with finance-leverage forbidden use on the used pass canary; restored whole-word match exited 0"
+          },
           "blocking": null
         },
         {
@@ -114,12 +132,18 @@
           "issue": 5,
           "url": "https://github.com/tezza1971/skillz/issues/5",
           "title": "[P01-S04] Record the low-hanging-fruit lexicon choice",
-          "state": "OPEN",
-          "state_reason": null,
-          "updated_at": "2026-12-01T07:27:11Z",
+          "state": "CLOSED",
+          "state_reason": "COMPLETED",
+          "updated_at": "2026-12-01T07:38:14Z",
           "depends_on": [],
-          "comments": 0,
-          "verification": null,
+          "comments": 1,
+          "verification": {
+            "revision": "444a22c27fe6e760d7484a4d09711767a9bbe826",
+            "evidence": "https://github.com/tezza1971/skillz/issues/5#issuecomment-7304298412",
+            "run": "https://github.com/tezza1971/skillz/actions/runs/46599922069",
+            "conclusion": "success",
+            "known_bad": "low-hanging-fruit set back to tier core and empty gate; scan --self-test exited 1; restored core gate sentence exited 0"
+          },
           "blocking": null
         }
       ]
